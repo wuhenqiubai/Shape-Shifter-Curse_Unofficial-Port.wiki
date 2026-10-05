@@ -10,7 +10,9 @@
 
 将SSC1.20.1的Mod/DataPack迁移到本非官方移植时，最需注重的即代码行为跨版本时的一致性，这是除了能编译能运行以外的第一准则。
 > 在检查自己的Mod/DataPack有没有问题之前，请确认一下是不是SSCU的问题，因为我的早期实现极其差劲，截至目前，部分逻辑可能仍未复刻。
+
 ---
+
 # 对于Vibe Coding（AI编程）
 为了减少AI幻觉（瞎猜API/乱讲语义），请给AI配备完善的代码参考和各个源码库，迁移指南也是可以的。
 在此给出两个链接：
@@ -22,7 +24,9 @@
 以及，请积极的Clone你的依赖的源码，这是节省token的方式，不然AI翻Gradle缓存是极其磨蹭的。
 
 PlayerAnimationLibrary、GeckoLib、CCA等模组的文档请自行查找，我个人认为写的没那两Loader的文档好（除了GL，其它的都有点草），NeoForge的文档看着不烧心。
+
 ---
+
 # Gradle配置
 首先，你需要添加JitPack仓库
 ```groovy
@@ -44,7 +48,9 @@ modImplementation 'com.github.wuhenqiubai.Shape-Shifter-Curse_Unofficial-Port:Ca
 modImplementation "maven.modrinth:shape-shifter-curse-unoffical-port:版本号"
 
 ```
+
 ---
+
 # 动画相关
 sscu从PlayerAnimator（简称PA）迁移为PlayerAnimationLibrary（简称PAL）。
 
@@ -52,4 +58,5 @@ PAL作为PA的高版本官方续作，在拥有MoLang等特性（并且缓动函
 其次，sscu1.21.1包含PA兼容层（及修复的CatmullRom缓动），但是不太稳定……
 
 总的来说：sscu向下兼容动画/模型，关于GeckoLib4→GeckoLib5的变动，自行查找文档。
+
 ---
