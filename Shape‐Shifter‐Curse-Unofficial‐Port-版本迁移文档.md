@@ -1,8 +1,10 @@
 # 文档简介
 
+> 预防针：大肥鱼的语言风格不知道学的谁的，有点过于直白了。(XwX)
+
 这份文档讲的是：**把 SSC 1.20.1 的 Mod / 数据包搬到 SSCU 时，除了能编译、能跑，还要注意什么。** 依赖（MC、Fabric API、Apoli、Calio、PAL、GeckoLib、CCA、Pehkui）自己的变更不在这里展开——那些去各自文档，文末留了清单。
 
-SSC 本身是一堆东西拼起来的，包括但不限于：
+SSCU 本身是一堆东西拼起来的，包括但不限于：
 
 * 把 `PlayerAnimator`（SSCU 里换成 `PlayerAnimationLibrary`）桥到 `GeckoLib` 的动画层
 * 自己实现的动画控制器（`player_animation/v3`）
@@ -10,7 +12,7 @@ SSC 本身是一堆东西拼起来的，包括但不限于：
 * Form 形态系统
 * 网络包同步（SSCU 里包了一层 `BytePayload`）
 
-跨版本迁移时最要命的是**行为一致性**，不是"能编译"。你以前写的逻辑到了 1.21.1 上跑出来效果不对，那也是迁失败了。
+跨版本迁移时最重要的是**行为一致性**，不是"能编译"。你以前写的逻辑到了 1.21.1 上跑出来效果不对，那也是迁失败了。
 
 > 事先说明：出问题的是你的 addon，还是 SSCU 本身没复刻好。SSCU 早期实现很糙（非常非常非常糙，这一点归功于MiniMax），有些逻辑到现在可能还没补。查的时候别一上来就怀疑自己。
 
@@ -18,7 +20,7 @@ SSC 本身是一堆东西拼起来的，包括但不限于：
 
 # 真正的 API 变化
 
-这页只是总说明。**SSC 自己的 Java API 具体改了哪几处、before/after 怎么写，看 [API 变化](API-Changes)。** 一句话版本：
+这页只是概述。**SSCU 自己的 Java API 具体改了哪几处、before/after 怎么写，看 [API 变化](API-Changes)。** ：
 
 - 网络包换成了 `BytePayload`，这个不改编不过。
 - `FormUtils.FlagData` 从 class 改成 record，`getFlag()` 变 `flag()`。
@@ -85,7 +87,7 @@ SSCU 1.21.1 还留着 PA 兼容层（顺手修了 CatmullRom 缓动），但不�
 |---|---|---|
 | Minecraft 1.20.1 → 1.21.1 | 原版方法改名/删除 | [NeoForge primer](https://docs.neoforged.net/primer/docs/) |
 | Fabric API | 事件、payload、资源监听接口 | [Fabric Blog](https://fabricmc.net/blog/) |
-| Apoli-Legacy / Calio-Legacy | 用的 [BluSpring](https://github.com/BluSpring) 的 fork，Power 基本没动；破坏性变更没有文档，得拿 SSC 和 SSCU 的 power 对 diff | 看 [数据包 diff](https://github.com/wuhenqiubai/Shape-Shifter-Curse_Unofficial-Port/wiki/Datapack-Diff) |
+| Apoli-Legacy / Calio-Legacy | 用的 [BluSpring](https://github.com/BluSpring) 的 fork，Power 基本没动；没有文档 | 可以看 [数据包 diff](https://github.com/wuhenqiubai/Shape-Shifter-Curse_Unofficial-Port/wiki/Datapack-Diff) |
 | Player Animation Library（PAL） | 动画、MoLang、骨骼 API | [docs.zigythebird.com](https://docs.zigythebird.com/) |
 | GeckoLib（GL5，26.x/1.21.11） | 新版渲染/模型 API | [wiki.geckolib.com](https://wiki.geckolib.com/) |
 | GeckoLib（GL4，1.21.x） | 老版渲染/模型 API | [旧 wiki](https://github.com/bernie-g/geckolib/wiki) |
