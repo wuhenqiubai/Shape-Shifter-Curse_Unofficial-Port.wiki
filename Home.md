@@ -24,4 +24,4 @@
 
 - SSCU 的源码是 **MojMap**，addon 继续用 **Yarn** 也能编译，Loom 会做映射。别看到 `FriendlyByteBuf` 就以为要改映射，正常写 addon 不用。
 - 这 wiki 只写 SSC 自己的 API。MC / Fabric / Apoli / Calio / PAL / GeckoLib / CCA / Pehkui 的变更，去各自文档。要链接的清单在[版本迁移文档](https://github.com/wuhenqiubai/Shape-Shifter-Curse_Unofficial-Port/wiki/Shape%E2%80%90Shifter%E2%80%90Curse-Unofficial%E2%80%90Port-%E7%89%88%E6%9C%AC%E8%BF%81%E7%A7%BB%E6%96%87%E6%A1%A3)末尾。
-- 每条 API 结论都能在 SSCU 源码里找到对应文件；对不上就是我写错了，直接开 issue 骂。
+- 每条 API 结论都能在 SSCU 源码里找到对应文件；有出入请开 issue。

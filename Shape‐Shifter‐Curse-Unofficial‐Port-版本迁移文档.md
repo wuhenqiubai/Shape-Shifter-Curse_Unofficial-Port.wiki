@@ -58,7 +58,7 @@ repositories {
 modImplementation 'com.github.wuhenqiubai.Shape-Shifter-Curse_Unofficial-Port:shape-shifter-curse-unofficial:版本见jitpack'
 modImplementation 'com.github.wuhenqiubai.Shape-Shifter-Curse_Unofficial-Port:Apoli-Legacy:版本同sscu'
 modImplementation 'com.github.wuhenqiubai.Shape-Shifter-Curse_Unofficial-Port:Calio-Legacy:版本同sscu'
-// Apoli / Calio 非必选，但版本号要和 SSCU 同步（除非你用 bom），省得我改小 bug 的时候你那边对不上。
+// Apoli / Calio 非必选，但版本号要和 SSCU 同步（除非你用 bom），免得 SSCU 修小 bug 时对不上版本。
 // 26.1 以前用 modImplementation；26.1 及以后改 implementation，下面同理。
 
 // 只依赖 SSCU 的话，也可以用 Modrinth 的
@@ -71,7 +71,7 @@ modImplementation "maven.modrinth:shape-shifter-curse-unoffical-port:版本号"
 
 SSCU 从 PlayerAnimator（PA）换成了 PlayerAnimationLibrary（PAL）。
 
-PAL 是 PA 的高版本续作，MoLang 那些特性都有，而且缓动函数大多是真的——不像 PA 1.21.1 的 CatmullRom 是个假实现。所以我建议直接用 PAL。
+PAL 是 PA 的高版本续作，MoLang 那些特性都有，而且缓动函数大多是真的——不像 PA 1.21.1 的 CatmullRom 是个假实现。所以建议直接用 PAL。
 
 SSCU 1.21.1 还留着 PA 兼容层（顺手修了 CatmullRom 缓动），但不太稳，能不用就别用。
 
@@ -96,7 +96,7 @@ SSCU 1.21.1 还留着 PA 兼容层（顺手修了 CatmullRom 缓动），但不�
 | Trinkets | 饰品槽 API | [Trinkets wiki](https://github.com/emilyploszaj/trinkets/wiki) |
 | Curios | 饰品槽 API | [Curios 文档](https://docs.illusivesoulworks.com/category/curios) |
 
-这份表是导航，不抄细节。哪个链接失效了跟我说。
+这份表只做导航，不抄细节；链接失效请开 issue。
 
 ## Apoli / Calio 怎么 diff
 
@@ -107,4 +107,4 @@ SSCU 1.21.1 还留着 PA 兼容层（顺手修了 CatmullRom 缓动），但不�
 
 diff 出来再决定要不要改你的 power 文件，别照着旧版 Origins 文档硬套。
 
-我已经跑过一遍了，结果在 [数据包 diff](https://github.com/wuhenqiubai/Shape-Shifter-Curse_Unofficial-Port/wiki/Datapack-Diff)：544 个 power 里 27 个有差异，分 MC 侧 / Apoli 侧 / SSC 自己三类列好了，直接照着改。
+已经跑过一遍：结果在 [数据包 diff](https://github.com/wuhenqiubai/Shape-Shifter-Curse_Unofficial-Port/wiki/Datapack-Diff)。544 个 power 里 27 个有差异，分 MC 侧 / Apoli 侧 / SSC 自己三类列好了，直接照着改。
