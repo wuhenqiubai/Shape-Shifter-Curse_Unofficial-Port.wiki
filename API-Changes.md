@@ -31,7 +31,7 @@ SSCU 源码是 MojMap，你的 addon 用 Yarn 也没事——Loom 会把 SSCU �
 
 ## 1. 网络包：多了一层 `BytePayload`
 
-这是**唯一一个不改就编不过**的 SSC API 变化。
+这是最硬的一项：不改编不过。
 
 SSC 1.20.1 是裸 `PacketByteBuf` 那套：
 
