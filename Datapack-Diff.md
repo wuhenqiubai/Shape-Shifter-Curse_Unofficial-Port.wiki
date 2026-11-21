@@ -16,7 +16,7 @@
 
 ### A1. `/give` 的物品 NBT 换成 components
 
-1.21 把物品 NBT 删了，改成组件。5 个狐狸形态的 creature bottle 文件里是这样改的：
+1.21 把物品 NBT 删了，改成组件。4 个狐狸形态的 creature bottle 文件里是这样改的：
 
 ```diff
 - "/give @p minecraft:splash_potion{Potion:\"shape-shifter-curse:feed_potion\"}"
