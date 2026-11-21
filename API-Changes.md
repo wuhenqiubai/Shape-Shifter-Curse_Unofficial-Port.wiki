@@ -162,7 +162,7 @@ public static SlotData slotDataOf(String ioName, @Nullable String group, @Nullab
 | 网络接收回调签名变化、payload 注册方式、资源监听接口签名 | Fabric API | [Fabric Blog](https://fabricmc.net/blog/) |
 | 动画/渲染方法消失或改签名 | GeckoLib（1.21.x 是 GL4，26.x 是 GL5） | [GL5 新 wiki](https://wiki.geckolib.com/) / [GL4 旧 wiki](https://github.com/bernie-g/geckolib/wiki) |
 | 形态缩放的调用方式 | Pehkui-Rebuilt | API 没改，参照原版 Pehkui；Rebuilt 只是加了自己的 datapack/配置 |
-| Origin / power 的 JSON 字段 | Apoli-Legacy / Calio-Legacy（BluSpring fork） | 没有独立文档；破坏性变更拿 SSC 和 SSCU 的 power 对 diff（数据 + `apoli/`、`calio/` 子项目），见迁移文档里那节 |
+| Origin / power 的 JSON 字段 | Apoli-Legacy / Calio-Legacy（BluSpring fork） | 没有独立文档；实际 diff 结果见[数据包 diff](Datapack-Diff) |
 | 动画/骨骼 API | PlayerAnimationLibrary | [docs.zigythebird.com](https://docs.zigythebird.com/) |
 | component / NBT 序列化 | Cardinal Components | [ladysnake.org/wiki/cardinal-components-api](https://ladysnake.org/wiki/cardinal-components-api/) |
 | 饰品槽 | Trinkets / Curios | [Trinkets wiki](https://github.com/emilyploszaj/trinkets/wiki) / [Curios 文档](https://docs.illusivesoulworks.com/category/curios) |

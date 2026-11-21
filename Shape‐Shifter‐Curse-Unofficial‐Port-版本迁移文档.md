@@ -106,3 +106,5 @@ SSCU 1.21.1 还留着 PA 兼容层（顺手修了 CatmullRom 缓动），但不�
 2. **代码侧**：SSCU 把 `apoli/`、`calio/` 直接作为子项目放在仓库里；把你用的 Apoli/Calio 版本和这两个子项目 diff，注册表 ID、序列化类型、condition 解析这些差异就在这。
 
 diff 出来再决定要不要改你的 power 文件，别照着旧版 Origins 文档硬套。
+
+我已经跑过一遍了，结果在 [数据包 diff](https://github.com/wuhenqiubai/Shape-Shifter-Curse_Unofficial-Port/wiki/Datapack-Diff)：544 个 power 里 27 个有差异，分 MC 侧 / Apoli 侧 / SSC 自己三类列好了，直接照着改。

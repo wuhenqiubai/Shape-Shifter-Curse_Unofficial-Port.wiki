@@ -18,6 +18,7 @@
 | [版本迁移文档](https://github.com/wuhenqiubai/Shape-Shifter-Curse_Unofficial-Port/wiki/Shape%E2%80%90Shifter%E2%80%90Curse-Unofficial%E2%80%90Port-%E7%89%88%E6%9C%AC%E8%BF%81%E7%A7%BB%E6%96%87%E6%A1%A3) | 从 SSC 1.20.1 迁过来的总说明：Gradle、动画、Vibe Coding 注意事项 |
 | [API 变化](https://github.com/wuhenqiubai/Shape-Shifter-Curse_Unofficial-Port/wiki/API-Changes) | 逐项列 SSC → SSCU 真正变了的 public API，带 before/after |
 | [迁移清单](https://github.com/wuhenqiubai/Shape-Shifter-Curse_Unofficial-Port/wiki/Migration-Checklist) | 照着勾，别靠记忆 |
+| [数据包 diff](https://github.com/wuhenqiubai/Shape-Shifter-Curse_Unofficial-Port/wiki/Datapack-Diff) | 544 个 power JSON 实际 diff 结果，MC 侧 / Apoli 侧分开 |
 
 ## 三条前提
 
