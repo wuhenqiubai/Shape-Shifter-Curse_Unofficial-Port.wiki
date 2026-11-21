@@ -87,12 +87,13 @@ SSCU 1.21.1 还留着 PA 兼容层（顺手修了 CatmullRom 缓动），但不�
 |---|---|---|
 | Minecraft 1.20.1 → 1.21.1 | 原版方法改名/删除 | [NeoForge primer](https://docs.neoforged.net/primer/docs/) |
 | Fabric API | 事件、payload、资源监听接口 | [Fabric Blog](https://fabricmc.net/blog/) |
-| Apoli-Legacy | power/condition JSON 字段、注册 API | 待补 |
-| Calio-Legacy | 序列化类型、资源条件 | 待补 |
-| PlayerAnimationLibrary（PAL） | 动画/骨骼 API | 待补 |
-| GeckoLib | 4 → 5 的渲染/模型 API | 待补 |
-| Cardinal Components（CCA） | component 注册与 NBT 序列化 | 待补 |
-| Pehkui-Rebuilt | 缩放 API | 待补 |
-| Trinkets / Curios | 饰品槽 API | 待补 |
+| Apoli-Legacy / Calio-Legacy | 用的 [BluSpring](https://github.com/BluSpring) 的 fork，Power 那套基本没动；有细微改动，两边源码 diff 一下就看得出来 | 没有独立文档，直接看源码 |
+| PlayerAnimationLibrary（PAL） | 动画、MoLang、骨骼 API | [docs.zigythebird.com](https://docs.zigythebird.com/) |
+| GeckoLib（GL5，26.x） | 新版渲染/模型 API | [wiki.geckolib.com](https://wiki.geckolib.com/) |
+| GeckoLib（GL4，1.21.x） | 老版渲染/模型 API | [旧 wiki](https://github.com/bernie-g/geckolib/wiki) |
+| Cardinal Components（CCA） | component 注册与 NBT 序列化 | [ladysnake.org/wiki/cardinal-components-api](https://ladysnake.org/wiki/cardinal-components-api/) |
+| Pehkui-Rebuilt | 缩放 API | API 没动，用法同原版 Pehkui；Rebuilt 只加了 datapack 和配置 |
+| Trinkets | 饰品槽 API | [Trinkets wiki](https://github.com/emilyploszaj/trinkets/wiki) |
+| Curios | 饰品槽 API | [Curios 文档](https://docs.illusivesoulworks.com/category/curios) |
 
-需要哪些文档的正式链接，告诉我，我补进去。
+这份表是导航，不抄细节。哪个链接失效了跟我说。

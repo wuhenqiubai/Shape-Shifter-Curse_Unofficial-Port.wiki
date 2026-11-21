@@ -160,8 +160,11 @@ public static SlotData slotDataOf(String ioName, @Nullable String group, @Nullab
 |---|---|---|
 | 原版类/方法改名、NBT 读写参数变化、实体/方块/屏幕方法签名变化 | Minecraft | [NeoForge primer](https://docs.neoforged.net/primer/docs/) 末尾的改名对照表 |
 | 网络接收回调签名变化、payload 注册方式、资源监听接口签名 | Fabric API | [Fabric Blog](https://fabricmc.net/blog/) |
-| 动画/渲染方法消失或改签名 | GeckoLib（世代升级） | GeckoLib 文档 |
-| 形态缩放的调用方式 | Pehkui-Rebuilt | Pehkui 仓库文档 |
-| Origin / power 的 JSON 字段 | Apoli-Legacy / Calio-Legacy | 对应仓库 changelog（待补链接） |
+| 动画/渲染方法消失或改签名 | GeckoLib（1.21.x 是 GL4，26.x 是 GL5） | [GL5 新 wiki](https://wiki.geckolib.com/) / [GL4 旧 wiki](https://github.com/bernie-g/geckolib/wiki) |
+| 形态缩放的调用方式 | Pehkui-Rebuilt | API 没改，参照原版 Pehkui；Rebuilt 只是加了自己的 datapack/配置 |
+| Origin / power 的 JSON 字段 | Apoli-Legacy / Calio-Legacy（BluSpring fork） | 没有独立文档，Power 基本没动，细微差异 diff 源码 |
+| 动画/骨骼 API | PlayerAnimationLibrary | [docs.zigythebird.com](https://docs.zigythebird.com/) |
+| component / NBT 序列化 | Cardinal Components | [ladysnake.org/wiki/cardinal-components-api](https://ladysnake.org/wiki/cardinal-components-api/) |
+| 饰品槽 | Trinkets / Curios | [Trinkets wiki](https://github.com/emilyploszaj/trinkets/wiki) / [Curios 文档](https://docs.illusivesoulworks.com/category/curios) |
 
-这份 wiki 不展开这些内容。我这边需要你把上面几份依赖文档的正式链接给我，我补到"版本迁移文档"的清单里；在那之前不编链接。
+这份 wiki 不展开这些内容，上面的链接够你查了。
