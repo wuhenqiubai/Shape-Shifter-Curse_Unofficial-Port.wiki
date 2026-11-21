@@ -1,6 +1,8 @@
 # 数据包 diff：SSC 1.20.1 → SSCU 1.21.1
 
-[API 变化](API-Changes) 管 Java 侧。这页管 JSON：power、origin、tag 这些数据包内容在迁移里到底变了什么。
+[API 变化](https://github.com/wuhenqiubai/Shape-Shifter-Curse_Unofficial-Port/wiki/API-Changes) 管 Java 侧。这页管 JSON：power、origin、tag 这些数据包内容在迁移里到底变了什么。
+
+> 其实呢，有一些是凭我个人偏好来改的，看看就得了，有没有报错还是建议丢进游戏测完看log，再回到这里。
 
 数据是跑出来的，不是凭印象：把两边 `src/main/resources/data` 下的 544 个 power JSON 逐个解析后递归比较，`origins/` 和目录结构走 git diff。**544 个 power 里只有 27 个有差异**，剩下的原样。
 
