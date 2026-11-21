@@ -87,7 +87,7 @@ SSCU 1.21.1 还留着 PA 兼容层（顺手修了 CatmullRom 缓动），但不�
 |---|---|---|
 | Minecraft 1.20.1 → 1.21.1 | 原版方法改名/删除 | [NeoForge primer](https://docs.neoforged.net/primer/docs/) |
 | Fabric API | 事件、payload、资源监听接口 | [Fabric Blog](https://fabricmc.net/blog/) |
-| Apoli-Legacy / Calio-Legacy | 用的 [BluSpring](https://github.com/BluSpring) 的 fork，Power 那套基本没动；有细微改动，两边源码 diff 一下就看得出来 | 没有独立文档，直接看源码 |
+| Apoli-Legacy / Calio-Legacy | 用的 [BluSpring](https://github.com/BluSpring) 的 fork，Power 那套基本没动；细的破坏性变更没有文档，得拿 SSC 和 SSCU 的 power 对 diff | 看下面"Apoli / Calio 怎么 diff" |
 | PlayerAnimationLibrary（PAL） | 动画、MoLang、骨骼 API | [docs.zigythebird.com](https://docs.zigythebird.com/) |
 | GeckoLib（GL5，26.x） | 新版渲染/模型 API | [wiki.geckolib.com](https://wiki.geckolib.com/) |
 | GeckoLib（GL4，1.21.x） | 老版渲染/模型 API | [旧 wiki](https://github.com/bernie-g/geckolib/wiki) |
@@ -97,3 +97,12 @@ SSCU 1.21.1 还留着 PA 兼容层（顺手修了 CatmullRom 缓动），但不�
 | Curios | 饰品槽 API | [Curios 文档](https://docs.illusivesoulworks.com/category/curios) |
 
 这份表是导航，不抄细节。哪个链接失效了跟我说。
+
+## Apoli / Calio 怎么 diff
+
+这俩没有 changelog 可查，别等文档了。要看破坏性变更，盯两处：
+
+1. **数据侧**：SSC 1.20.1 的 power / origin JSON，和 SSCU 里同名数据对 diff。字段改名、类型收紧、默认值变化都在这里露出来。
+2. **代码侧**：SSCU 把 `apoli/`、`calio/` 直接作为子项目放在仓库里；把你用的 Apoli/Calio 版本和这两个子项目 diff，注册表 ID、序列化类型、condition 解析这些差异就在这。
+
+diff 出来再决定要不要改你的 power 文件，别照着旧版 Origins 文档硬套。
