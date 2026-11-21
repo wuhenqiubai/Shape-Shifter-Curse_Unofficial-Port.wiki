@@ -1,6 +1,6 @@
 # API 变化：SSC 1.20.1 → SSCU 1.21.1
 
-这页只回答一个问题：**你以前按 SSC 1.20.1 的 API 写的 addon，换到 SSCU 要改哪几行？**
+这页只回答一个问题：**按 SSC 写的换到 SSCU 要改哪什么**
 
 比较的两端：
 
@@ -9,25 +9,13 @@
 | SSC | `upstream/master` @ `a3e8d33d` | MC 1.20.1，Yarn 映射，SSC 1.10.0 |
 | SSCU | `ver/1.21.1_main` @ `bbce25e8` | MC 1.21.1，MojMap 映射，1.10.0.56 |
 
-方法很笨：把这俩版本里 addon 真用到的类逐个抽 public/protected 签名出来对比，再人工把"MC 改名"和"SSC 自己改的"分开。下文的"没变"是逐签名比过的，不是感觉。
+> 大肥鱼你在写些什么屁话↓
 
 ## 0. 先把映射这事说清楚
 
-SSCU 源码是 MojMap，你的 addon 用 Yarn 也没事——Loom 会把 SSCU 的 jar 从 intermediary remap 到你的映射命名空间。[SSCAddon](https://github.com/wuhenqiubai/shape-shifter-curse-addon/tree/ver/1.21.1) 自己就是 `yarn 1.21.1+build.3`，直接依赖 SSCU 编译，一行映射都没换。
+SSCU 源码是 MojMap，其它 addon 用 Yarn 也没事——Loom 会把 SSCU 的 jar 从 intermediary remap 到你的映射命名空间。[SSCA 1.21.1](https://github.com/wuhenqiubai/shape-shifter-curse-addon/tree/ver/1.21.1) 自己就是 `yarn 1.21.1+build.3`，直接依赖 SSCU 编译。
 
-所以：**写 addon 不用管映射**。只有你要读 SSCU 源码、或者写 mixin/反射碰内部字段时，才需要这张对照表：
-
-| Yarn（你写 addon 用的） | MojMap（SSCU 源码里的） |
-|---|---|
-| `net.minecraft.client.MinecraftClient` | `net.minecraft.client.Minecraft` |
-| `net.minecraft.network.PacketByteBuf` | `net.minecraft.network.FriendlyByteBuf` |
-| `PacketByteBufs` | `FriendlyByteBufs` |
-| `net.minecraft.nbt.NbtCompound` | `net.minecraft.nbt.CompoundTag` |
-| `net.minecraft.text.Text` | `net.minecraft.network.chat.Component` |
-| `PlayerEntity` | `Player` |
-| `ServerPlayerEntity` | `ServerPlayer` |
-| `net.minecraft.util.Identifier` | `net.minecraft.resources.Identifier` |
-| `ClientPlayNetworkHandler` | `ClientPacketListener` |
+> ok我给大肥鱼的屁话删了一大堆，看下文吧
 
 ## 1. 网络包：多了一层 `BytePayload`
 
@@ -137,34 +125,17 @@ public static SlotData slotDataOf(String ioName, @Nullable String group, @Nullab
 - `render.form_render.FormModel.handleAnimations(3)` 没了。这是渲染内部方法，正常 addon 不该调；调了说明你在掏 SSC 内部，照着 `FormRenderFeature` 的流程自己迁。
 - `FormDataPackReloadListener.reload(1)` 变成 `onResourceManagerReload(1)`，Fabric 资源监听接口的改名，跟 SSC 自己无关。
 
-## 6. 明确没变的部分（可以少改很多）
-
-下面这些在 SSCU 里 public 签名和 SSC 1.20.1 一致，逐个比过的：
-
-| 包 / 类 | 状态 |
-|---|---|
-| `player_form.IForm / NormalForm / RegPlayerForms / PlayerFormBodyType / IFormGroup` | 一样 |
-| `player_form.utils.PlayerFormComponent / RegPlayerFormComponent / TransformManager` | 一样（NBT 读写那两个方法的参数跟着 MC 变了，见第 7 节） |
-| `player_form.skin.PlayerSkinComponent / RegPlayerSkinComponent` | 一样（同上） |
-| `perk.*`（`IPerk`、`NormalPerk`、`PerkTree`、`RegPerks`、`VirtualPerk`、`IPerkClient`） | 一样 |
-| `minion.IMinion / IPlayerEntityMinion / MinionRegister / PlayerMinionComponent` | 一样（`MinionBase` 里跟 MC 改名的方法见第 7 节） |
-| `mana.ManaUtils / ManaComponent / RegManaComponent` | 一样（NBT 同上） |
-| `status_effects.CTPUtils`、`player_animation.v3.*` | 一样 |
-| `items.RegCustomItem / RegCustomPotions`、`blocks.RegCustomBlock` | 一样 |
-
-## 7. 不是 SSC 的改动，别在这里找答案
+## 6. 不是 SSC 的改动，别在这里找答案
 
 比较两边源码时会看到一堆签名对不上，大部分不是 SSC 改的，是依赖改了、SSC 跟着改。这里只按类别点名，不抄细节：
 
 | 你碰到的改动 | 属于 | 去哪查 |
 |---|---|---|
-| 原版类/方法改名、NBT 读写参数变化、实体/方块/屏幕方法签名变化 | Minecraft | [NeoForge primer](https://docs.neoforged.net/primer/docs/) 末尾的改名对照表 |
-| 网络接收回调签名变化、payload 注册方式、资源监听接口签名 | Fabric API | [Fabric Blog](https://fabricmc.net/blog/) |
-| 动画/渲染方法消失或改签名 | GeckoLib（1.21.x 是 GL4，26.x 是 GL5） | [GL5 新 wiki](https://wiki.geckolib.com/) / [GL4 旧 wiki](https://github.com/bernie-g/geckolib/wiki) |
-| 形态缩放的调用方式 | Pehkui-Rebuilt | API 没改，参照原版 Pehkui；Rebuilt 只是加了自己的 datapack/配置 |
-| Origin / power 的 JSON 字段 | Apoli-Legacy / Calio-Legacy（BluSpring fork） | 没有独立文档；实际 diff 结果见[数据包 diff](Datapack-Diff) |
+| 原版变更 | Minecraft | [NeoForge primer](https://docs.neoforged.net/primer/docs/) 末尾的改名对照表 |
+| fabric的破坏性变更 | Fabric API | [Fabric Blog](https://fabricmc.net/blog/) |
+| GL4→GL5 | GeckoLib（1.21.1 是 GL4，26.x/1.21.11 是 GL5） | [GL5 新 wiki](https://wiki.geckolib.com/) / [GL4 旧 wiki](https://github.com/bernie-g/geckolib/wiki) |
+| 缩放 | Pehkui-Rebuilt | API 没改，参照原版 Pehkui；Rebuilt 只是加了自己的 datapack/配置 |
+| Origin / power 的 JSON 字段 | Apoli-Legacy / Calio-Legacy（BluSpring fork） | 没有独立文档；实际 diff 结果见[数据包 diff](https://github.com/wuhenqiubai/Shape-Shifter-Curse_Unofficial-Port/wiki/Datapack-Diff) |
 | 动画/骨骼 API | PlayerAnimationLibrary | [docs.zigythebird.com](https://docs.zigythebird.com/) |
-| component / NBT 序列化 | Cardinal Components | [ladysnake.org/wiki/cardinal-components-api](https://ladysnake.org/wiki/cardinal-components-api/) |
+| component / NBT 序列化 | Cardinal Components API | [ladysnake.org/wiki/cardinal-components-api](https://ladysnake.org/wiki/cardinal-components-api/) |
 | 饰品槽 | Trinkets / Curios | [Trinkets wiki](https://github.com/emilyploszaj/trinkets/wiki) / [Curios 文档](https://docs.illusivesoulworks.com/category/curios) |
-
-这份 wiki 不展开这些内容，上面的链接够你查了。
